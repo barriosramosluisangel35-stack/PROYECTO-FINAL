@@ -3,7 +3,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (isLoginPage) return;
 
   const frontendPort = window.location.port;
-  const apiOrigin = !frontendPort || frontendPort === '5500'
+  const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const apiOrigin = isLocalFrontend && (!frontendPort || frontendPort === '5500')
     ? `${window.location.protocol}//${window.location.hostname}:8080`
     : window.location.origin;
   const apiBase = `${apiOrigin}/api`;
