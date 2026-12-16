@@ -3,12 +3,25 @@ const mysql = require('mysql2/promise');
 let pool;
 function getPool() {
   if (!pool) {
+    const sslMode = (process.env.DB_SSL_MODE || 'DISABLED').toUpperCase();
+    const sslCa = process.env.DB_SSL_CA;
+    if (!['DISABLED', 'REQUIRED'].includes(sslMode)) {
+      throw new Error('DB_SSL_MODE debe ser DISABLED o REQUIRED.');
+    }
+    if (sslMode === 'REQUIRED' && !sslCa) {
+      throw new Error('DB_SSL_CA debe contener el certificado CA cuando DB_SSL_MODE es REQUIRED.');
+    }
+    const ssl = sslMode === 'REQUIRED'
+      ? { ca: sslCa.replace(/\\n/g, '\n'), rejectUnauthorized: true }
+      : undefined;
+
     pool = mysql.createPool({
       host: process.env.DB_HOST || '127.0.0.1',
       port: Number(process.env.DB_PORT || 3306),
       user: process.env.DB_USER || 'root',
       password: process.env.DB_PASSWORD || '',
       database: process.env.DB_NAME || 'produccion_mandarina',
+      ssl,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,

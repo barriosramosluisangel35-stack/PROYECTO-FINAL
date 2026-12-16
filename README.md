@@ -33,6 +33,10 @@ npm --prefix backend-sails install
 Configura las credenciales de MySQL en `backend-sails/.env` (y también en
 `backend-express/.env` si usarás el modo combinado). En XAMPP normalmente el usuario es `root`
 y la contraseña está vacía.
+Para una base MySQL remota como Aiven, configura `DB_SSL_MODE=REQUIRED` y pega el certificado CA
+proporcionado por el servicio en `DB_SSL_CA`. En Render, estas variables y las credenciales deben
+configurarse en **Environment**, no en el repositorio. Usa un host MySQL accesible desde Render;
+`127.0.0.1` solo apunta al mismo contenedor.
 El script de base de datos crea el usuario inicial `admin`; inicia sesión con la contraseña
 `password`. Desde **Usuarios** puedes crear cuentas adicionales, incluso otros administradores.
 La cuenta inicial es para desarrollo local: cambia su contraseña o desactívala antes de publicar
