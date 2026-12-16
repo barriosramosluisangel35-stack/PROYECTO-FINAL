@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS produccion_mandarina CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE produccion_mandarina;
+-- Selecciona la base de destino antes de ejecutar este script.
 SET FOREIGN_KEY_CHECKS=0;
 DROP VIEW IF EXISTS vw_resumen_cultivos;
 DROP TABLE IF EXISTS cosechas;

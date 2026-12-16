@@ -1,4 +1,4 @@
-USE produccion_mandarina;
+-- Selecciona la misma base de destino usada para crear las tablas.
 DELIMITER $$
 
 -- PARCELAS

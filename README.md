@@ -10,13 +10,13 @@ el frontend y ambas APIs quedan disponibles desde una sola dirección y un solo 
 - Visual Studio Code
 
 ## 1. Base de datos
-En phpMyAdmin:
-1. Importa `database/produccion_mandarina.sql`.
-2. Selecciona la base `produccion_mandarina` e importa `database/procedimientos_mandarina.sql`.
+En phpMyAdmin, crea y selecciona la base `produccion_mandarina`; luego importa
+`database/produccion_mandarina.sql` y `database/procedimientos_mandarina.sql`, en ese orden.
+Para Aiven, selecciona `defaultdb` y ejecuta esos mismos scripts en ese orden.
 
 El primer script recrea las tablas. No lo ejecutes nuevamente si ya tienes datos que deseas conservar.
 Si ya tienes la base de datos con información, importa únicamente `database/usuarios_migracion.sql`;
-crea la tabla y los procedimientos de autenticación sin borrar las demás tablas ni registros.
+seleccionando primero la base que ya contiene tus datos.
 
 ## 2. Configurar y arrancar todo
 Para usar el modo combinado desde la raíz, instala las dependencias de ambas APIs:
@@ -33,12 +33,11 @@ npm --prefix backend-sails install
 Configura las credenciales de MySQL en `backend-sails/.env` (y también en
 `backend-express/.env` si usarás el modo combinado). En XAMPP normalmente el usuario es `root`
 y la contraseña está vacía.
-Para una base MySQL remota como Aiven, configura `DB_SSL_MODE=REQUIRED` y pega el certificado CA
+En Aiven, configura `DB_NAME=defaultdb`, `DB_SSL_MODE=REQUIRED` y pega el certificado CA
 proporcionado por el servicio en `DB_SSL_CA`. En Render, estas variables y las credenciales deben
 configurarse en **Environment**, no en el repositorio. Usa un host MySQL accesible desde Render;
 `127.0.0.1` solo apunta al mismo contenedor.
-Los scripts SQL crean y seleccionan la base `produccion_mandarina`; configura `DB_NAME` con ese
-nombre aunque la URI inicial de Aiven muestre `defaultdb`.
+En XAMPP local, usa `DB_NAME=produccion_mandarina`.
 El script de base de datos crea el usuario inicial `admin`; inicia sesión con la contraseña
 `password`. Desde **Usuarios** puedes crear cuentas adicionales, incluso otros administradores.
 La cuenta inicial es para desarrollo local: cambia su contraseña o desactívala antes de publicar

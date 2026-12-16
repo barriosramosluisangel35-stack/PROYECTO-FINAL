@@ -1,4 +1,4 @@
-USE produccion_mandarina;
+-- Selecciona la base existente antes de ejecutar este script.
 
 CREATE TABLE IF NOT EXISTS usuarios (
  id_usuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
