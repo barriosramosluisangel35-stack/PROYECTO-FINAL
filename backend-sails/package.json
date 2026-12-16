@@ -1,0 +1,16 @@
+{
+  "name": "backend-sails-produccion-mandarina",
+  "private": true,
+  "version": "1.0.0",
+  "description": "API principal Sails.js para gestión de producción de mandarina",
+  "scripts": {
+    "start": "sails lift",
+    "dev": "sails lift"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.14.0",
+    "sails": "^1.5.14"
+  }
+}
